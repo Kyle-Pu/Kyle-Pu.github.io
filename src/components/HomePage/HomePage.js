@@ -40,11 +40,11 @@ function  HomePage() {
   };
 
   return (
-    <div className="Container">
+    <div className="Container HomePage">
       <div className="Picture">
-        <img className="pfp" src={require("../../imgs/sm_pfp.png")} alt="Kyle Pu in  NYC"/>
-        <p className="EasterEgg">I Love Taking Pictures, But Not Selfies</p>
-        <p className="EasterEgg">Selfie on a Balcony in NYC I Wish I Owned</p>
+        <img className="pfp" src={require("../../imgs/pfp_home.png")} alt="Kyle Pu"/>
+        {/*<p className="EasterEgg">I Love Taking Pictures, But Not Selfies</p>*/}
+        {/*<p className="EasterEgg">Selfie on a Balcony in NYC I Wish I Owned</p>*/}
       </div>
       <div className="Caption">
         <p>CS, Bioinformatics @ UCLA Alum</p>

@@ -1005,15 +1005,15 @@ let blogposts = [
                 P.S. I can't believe this is my first post of 2025 haha. I feel like it's just been such a long time since I've been so interested and surprised by a social movement.
             </div>
     },
-    {
-        title: "Cycle for Survival",
-        date: "02/02/2025",
-        tags: ["Work"],
-        content:
-            <div>
-            
-            </div>
-    },
+    // {
+    //     title: "Cycle for Survival",
+    //     date: "02/02/2025",
+    //     tags: ["Work"],
+    //     content:
+    //         <div>
+    //
+    //         </div>
+    // },
 ]
 
 export default blogposts;

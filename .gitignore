@@ -14,6 +14,9 @@
 # generated photo thumbnails (rebuilt by `npm run photos`)
 /src/components/Photos/generated
 
+# remembered crop for the local portrait tool
+/scripts/pfp-crop/state.json
+
 # misc
 .DS_Store
 .env.local

@@ -33,7 +33,7 @@ export const bookshelfData = [
         title: "Pachinko",
         author: "Min Jin Lee",
         type: "Book",
-        note: "Finally read this one. One of the best historical fictions, maybe one of the best reads in general. A truly great book."
+        note: "One of the best reads"
       },
       {
         title: "LeCun’s LeWorldModel",

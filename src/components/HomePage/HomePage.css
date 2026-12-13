@@ -3,27 +3,48 @@
     height: 600px;
 }
 
+/* Homepage hero: a small square portrait, with the caption and links stacked
+   relative to its size. Scoped so Resume's .Container is unaffected. */
+.HomePage{
+    --pfp-size: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
 .Picture{
-    position: absolute;
-    margin: 0 auto;
-    top: 35%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    overflow: hidden; /*Hide what falls outside of the div*/
-    width: 380px; /* Only let the div grow in height when we hover over the image (by constraining the width) */
-    border-radius: 20%;
+    width: var(--pfp-size);
+    height: var(--pfp-size);
+    flex: none;
+    overflow: hidden; /* Keep the square crop edge-to-edge */
 }
 
 .pfp{
-    width: 380px;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
-.Caption{
-    position: absolute;
-    top: 70%;
-    left: 0%;
-    right: 0%;
+.HomePage > .Caption{
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: auto;
     text-align: center;
+    margin-top: calc(var(--pfp-size) * 0.12);
+}
+
+/* Scoped so the tight global line-height doesn't make a wrapped tagline collide
+   with the icon row. The gap below scales with the portrait too. */
+.HomePage > .Caption p{
+    line-height: 1.35;
+    margin: 0 0 calc(var(--pfp-size) * 0.06);
 }
 
 .Caption p{
@@ -77,4 +98,14 @@ p a:hover{
     display: inline-flex;
     align-items: flex-end;
     text-decoration: none;
+}
+
+@media (max-width: 640px){
+    .HomePage{
+        --pfp-size: 180px;
+    }
+
+    .HomePage > .Caption p{
+        font-size: 18px;
+    }
 }

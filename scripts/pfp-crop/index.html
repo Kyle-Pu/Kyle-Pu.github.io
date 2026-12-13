@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Homepage portrait crop</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="Shell">
+      <header class="Header">
+        <p class="Kicker">Local dev tool</p>
+        <h1>Homepage portrait</h1>
+        <p class="Lede">
+          Drag the photo to move it and use the slider to zoom. The square is
+          exactly what the homepage will show.
+        </p>
+      </header>
+
+      <section class="Workspace">
+        <div class="StageWrap">
+          <div class="Stage" id="stage">
+            <img id="photo" alt="Homepage portrait crop preview" draggable="false" />
+          </div>
+          <div class="Readout">
+            <span id="sizeLabel">—</span>
+            <span id="zoomLabel">—</span>
+          </div>
+        </div>
+
+        <aside class="Panel">
+          <label class="Field" for="zoom">
+            <span class="FieldLabel">Zoom</span>
+            <input id="zoom" type="range" min="100" max="200" step="1" value="100" />
+          </label>
+
+          <div class="Field">
+            <span class="FieldLabel">Nudge</span>
+            <p class="Hint">
+              Arrow keys move the crop 1px; hold Shift for 10px. The mouse wheel
+              also zooms.
+            </p>
+          </div>
+
+          <div class="Actions">
+            <button id="reset" class="Button Ghost" type="button">Reset</button>
+            <button id="save" class="Button Primary" type="button">Save crop</button>
+          </div>
+
+          <p id="status" class="Status" role="status"></p>
+
+          <p class="Note">
+            Saving writes <code>src/imgs/pfp_home.png</code> and re-crops it from
+            the original. If <code>npm start</code> is running, the homepage
+            updates instantly.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

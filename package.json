@@ -19,6 +19,7 @@
     "label-photos": "node scripts/label-photos.mjs",
     "photos": "node scripts/build-photos.mjs",
     "strip-photos": "node scripts/strip-originals.mjs",
+    "crop-pfp": "node scripts/pfp-crop/server.mjs",
     "prestart": "npm run photos",
     "prebuild": "npm run photos"
   },
