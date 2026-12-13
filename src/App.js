@@ -22,8 +22,8 @@ function App() {
         <div className="Wrapper">
           <div className="NavContainer">
             {/*<Link to="/Projects" className="NavButton">Projects</Link>*/}
-            <Link to="/Blog" className="NavButton">Blog</Link>
             <Link to="/Bookshelf" className="NavButton">Bookshelf</Link>
+            <Link to="/Blog" className="NavButton">Blog</Link>
           </div>
           <div className="Logo">
             <Link to="/Home" className="NavButton">Kyle Pu</Link>
@@ -37,8 +37,8 @@ function App() {
           <Route path="/Home" element={<HomePage />} />
           <Route path="/Resume" element={<Resume />} />
           {/*<Route path="/Projects" element={<Projects />} />*/}
-          <Route path="/Blog" element={<Blog />} />
           <Route path="/Bookshelf" element={<Bookshelf />} />
+          <Route path="/Blog" element={<Blog />} />
           {/*<Route path="/Summer22_secretpassword" element={<Summer22 />} />*/}
         </Routes>
       </HashRouter>
