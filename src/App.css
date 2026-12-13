@@ -39,6 +39,7 @@ hr{
 
 .NavContainer{
     position: relative;
+    z-index: 2;
     padding-right: 10%;
     top: 15px;
     float: right;
@@ -65,17 +66,51 @@ hr{
 }
 
 @media screen and (max-width: 1000px){
+    .Wrapper{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 12px;
+        padding: 8px 5vw;
+        box-sizing: border-box;
+    }
     .Logo{
         position: relative;
-        top: 10%;
+        top: 0;
+        order: 1;
+        width: auto;
+        padding-left: 0;
         font-size: 120%;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+    .Logo .NavButton{
+        padding: 0;
+        top: 0;
     }
     .NavContainer{
-        top: 0.5vh;
+        position: relative;
+        float: none;
+        top: 0;
+        order: 2;
+        margin-left: auto;
+        padding-right: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
     }
     .NavButton{
         position: relative;
         font-size: 100%;
+        top: 0;
+        padding: 4px 8px;
+        white-space: nowrap;
+    }
+    .Wrapper > hr{
+        order: 3;
+        flex: 0 0 100%;
+        margin: 2px 0 0;
     }
     .Caption p, h1, h2{ /* This Caption class is for the homepage captions */
         line-height: 10px;
