@@ -307,7 +307,7 @@ let blogposts = [
                 <br /><br />
                 I tried Tanghulu for the first time! We also got some very mid dimsum for dinner. The food definitely wasn't the highlight, unfortunately. What was great was having a little flashback to what life is like in NYC.
                 <br /><br />
-                Final thoughts? I don't remember much of what Chinatown in SF is like, but if I had to rank them, I'd say NYC > SF > LA in terms of their Chinatowns.
+                Final thoughts? I don't remember much of what Chinatown in SF is like, but if I had to rank them, I'd say NYC &gt; SF &gt; LA in terms of their Chinatowns.
             </div>
     },
     {
@@ -1011,7 +1011,7 @@ let blogposts = [
         tags: ["Work"],
         content:
             <div>
-                
+            
             </div>
     },
 ]
