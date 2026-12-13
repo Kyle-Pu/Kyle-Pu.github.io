@@ -20,7 +20,7 @@ function App() {
         <div class="header-placeholder"></div>
         <div className="Wrapper">
           <div className="NavContainer">
-            <Link to="/Projects" className="NavButton">Projects</Link>
+            {/*<Link to="/Projects" className="NavButton">Projects</Link>*/}
             <Link to="/Blog" className="NavButton">Blog</Link>
           </div>
           <div className="Logo">
