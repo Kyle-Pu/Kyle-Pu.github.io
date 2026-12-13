@@ -1,0 +1,121 @@
+.BookshelfContainer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 10% 60px;
+    font-family: Optima;
+}
+
+.BookshelfSection {
+    margin-bottom: 40px;
+}
+
+.BookshelfHeadingRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.BookshelfYear {
+    font-size: 32px;
+    font-weight: 600;
+    color: rgb(50, 110, 221);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.BookshelfHeadingRow .TagsContainer {
+    margin-left: auto;
+    text-align: right;
+}
+
+.BookshelfHeadingRow .Dropdown {
+    left: auto;
+    right: 0;
+    text-align: left;
+}
+
+.BookshelfList {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.BookshelfItem {
+    font-size: 20px;
+    line-height: 32px;
+    margin-bottom: 12px;
+}
+
+.BookshelfTitle {
+    font-weight: 400;
+}
+
+.BookshelfLink {
+    color: rgb(10, 115, 201);
+    text-decoration: underline;
+}
+
+.BookshelfLink:hover {
+    color: rgb(107, 180, 240);
+}
+
+.BookshelfAuthor {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgb(10, 115, 201);
+    background-color: rgba(134, 192, 240, 0.25);
+    border: 1px solid rgba(50, 144, 221, 0.45);
+    border-radius: 999px;
+    padding: 1px 10px;
+    margin-left: 8px;
+    margin-bottom: 2px;
+    line-height: 22px;
+    vertical-align: middle;
+}
+
+.BookshelfType {
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 300;
+    color: rgb(50, 144, 221);
+    margin-left: 8px;
+}
+
+.BookshelfNote {
+    font-size: 17px;
+    font-style: italic;
+    color: rgb(73, 141, 197);
+    margin: 2px 0 0 0;
+    line-height: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .BookshelfYear {
+        color: rgb(134, 192, 240);
+    }
+
+    .BookshelfLink {
+        color: rgb(134, 192, 240);
+    }
+
+    .BookshelfLink:hover {
+        color: rgb(190, 223, 250);
+    }
+
+    .BookshelfAuthor {
+        color: rgb(190, 223, 250);
+        background-color: rgba(134, 192, 240, 0.16);
+        border-color: rgba(134, 192, 240, 0.45);
+    }
+
+    .BookshelfType {
+        color: rgb(107, 180, 240);
+    }
+
+    .BookshelfNote {
+        color: rgb(175, 205, 232);
+    }
+}

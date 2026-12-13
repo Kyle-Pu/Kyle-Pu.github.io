@@ -3,6 +3,7 @@ import HomePage from "./components/HomePage/HomePage"
 import Resume from "./components/Resume/Resume"
 import Projects from "./components/Projects/Projects"
 import Blog from "./components/Blog/Blog"
+import Bookshelf from "./components/Bookshelf/Bookshelf"
 import "./App.css"
 
 import {
@@ -17,11 +18,12 @@ function App() {
     <div className="website">
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <HashRouter>
-        <div class="header-placeholder"></div>
+        <div className="header-placeholder"></div>
         <div className="Wrapper">
           <div className="NavContainer">
             {/*<Link to="/Projects" className="NavButton">Projects</Link>*/}
             <Link to="/Blog" className="NavButton">Blog</Link>
+            <Link to="/Bookshelf" className="NavButton">Bookshelf</Link>
           </div>
           <div className="Logo">
             <Link to="/Home" className="NavButton">Kyle Pu</Link>
@@ -36,6 +38,7 @@ function App() {
           <Route path="/Resume" element={<Resume />} />
           {/*<Route path="/Projects" element={<Projects />} />*/}
           <Route path="/Blog" element={<Blog />} />
+          <Route path="/Bookshelf" element={<Bookshelf />} />
           {/*<Route path="/Summer22_secretpassword" element={<Summer22 />} />*/}
         </Routes>
       </HashRouter>
