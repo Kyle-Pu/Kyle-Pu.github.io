@@ -1,0 +1,246 @@
+.PhotosPage {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 24px 24px 90px;
+    font-family: Optima;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.PhotosHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.PhotosHeading {
+    font-size: 32px;
+    font-weight: 600;
+    color: rgb(50, 110, 221);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.PhotosControls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.PhotosCount {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(130, 165, 205);
+}
+
+/* ── Mosaic ─────────────────────────────────────────────────────────────── */
+
+.PhotosEmpty {
+    font-size: 15px;
+    color: rgb(130, 165, 205);
+    margin: 8px 0 0;
+}
+
+.PhotoMosaic {
+    position: relative;
+    width: 100%;
+    transition: height 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.PhotoTile {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    z-index: 0;
+    transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+        width 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+        height 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.PhotoTile:hover {
+    z-index: 20;
+}
+
+.PhotoFrame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(10, 25, 47, 0.06);
+    transform: translateZ(0);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Skeleton shimmer while a photo hasn't loaded yet. */
+.PhotoFrame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        105deg,
+        transparent 32%,
+        rgba(255, 255, 255, 0.45) 50%,
+        transparent 68%
+    );
+    transform: translateX(-100%);
+    animation: photoSweep 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    transition: opacity 0.5s ease;
+}
+
+.PhotoFrame.Loaded::after {
+    opacity: 0;
+    animation: none;
+}
+
+@keyframes photoSweep {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* The pop-out: the photo lifts off the mosaic on hover. */
+.PhotoTile:hover .PhotoFrame {
+    transform: scale(1.045);
+    box-shadow: 0 18px 45px rgba(10, 25, 47, 0.28);
+}
+
+.PhotoFrame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.7s ease,
+        transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Fade each photo in once it's fully loaded. */
+.PhotoFrame.Loaded img {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.PhotoTile:hover .PhotoFrame img {
+    transform: scale(1.03);
+}
+/* ── Info on hover ──────────────────────────────────────────────────────── */
+
+.PhotoOverlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 28px 12px 10px;
+    background: linear-gradient(
+        to top,
+        rgba(8, 20, 38, 0.82),
+        rgba(8, 20, 38, 0)
+    );
+    color: #fff;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+.PhotoTile:hover .PhotoOverlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Header and caption intentionally share one size; the header carries weight. */
+.PhotoHeader {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: rgb(10, 115, 201);
+}
+
+.PhotoCaption {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: rgb(73, 141, 197);
+}
+
+.PhotoOverlay .PhotoHeader {
+    color: #fff;
+}
+
+.PhotoOverlay .PhotoCaption {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+/* ── Dark mode ──────────────────────────────────────────────────────────── */
+
+@media (prefers-color-scheme: dark) {
+    .PhotosHeading {
+        color: rgb(134, 192, 240);
+    }
+
+    .PhotosCount {
+        color: rgba(175, 205, 232, 0.7);
+    }
+
+    .PhotoFrame {
+        background: rgba(134, 192, 240, 0.08);
+    }
+
+    .PhotoFrame::after {
+        background: linear-gradient(
+            105deg,
+            transparent 32%,
+            rgba(255, 255, 255, 0.09) 50%,
+            transparent 68%
+        );
+    }
+
+    .PhotoTile:hover .PhotoFrame {
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    .PhotoMosaic,
+    .PhotoTile,
+    .PhotoFrame,
+    .PhotoFrame img {
+        transition: none;
+    }
+
+    .PhotoFrame::after {
+        animation: none;
+        display: none;
+    }
+}
+
+/* ── Small screens ──────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+    .PhotosPage {
+        padding: 16px 12px 70px;
+    }
+
+    .PhotosHeading {
+        font-size: 24px;
+    }
+
+    .PhotosControls {
+        gap: 10px;
+    }
+}

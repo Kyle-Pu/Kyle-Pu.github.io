@@ -4,6 +4,7 @@ import Resume from "./components/Resume/Resume"
 import Projects from "./components/Projects/Projects"
 import Blog from "./components/Blog/Blog"
 import Bookshelf from "./components/Bookshelf/Bookshelf"
+import Photos from "./components/Photos/Photos"
 import "./App.css"
 
 import {
@@ -23,6 +24,7 @@ function App() {
           <div className="NavContainer">
             {/*<Link to="/Projects" className="NavButton">Projects</Link>*/}
             <Link to="/Bookshelf" className="NavButton">Bookshelf</Link>
+            <Link to="/Photos" className="NavButton">Photos</Link>
             <Link to="/Blog" className="NavButton">Blog</Link>
           </div>
           <div className="Logo">
@@ -38,6 +40,7 @@ function App() {
           <Route path="/Resume" element={<Resume />} />
           {/*<Route path="/Projects" element={<Projects />} />*/}
           <Route path="/Bookshelf" element={<Bookshelf />} />
+          <Route path="/Photos" element={<Photos />} />
           <Route path="/Blog" element={<Blog />} />
           {/*<Route path="/Summer22_secretpassword" element={<Summer22 />} />*/}
         </Routes>

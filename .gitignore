@@ -11,6 +11,9 @@
 # production
 /build
 
+# generated photo thumbnails (rebuilt by `npm run photos`)
+/src/components/Photos/generated
+
 # misc
 .DS_Store
 .env.local

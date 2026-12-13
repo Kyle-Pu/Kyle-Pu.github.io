@@ -15,7 +15,12 @@
     "deploy": "gh-pages -b livesite -d build",
     "start": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "label-photos": "node scripts/label-photos.mjs",
+    "photos": "node scripts/build-photos.mjs",
+    "strip-photos": "node scripts/strip-originals.mjs",
+    "prestart": "npm run photos",
+    "prebuild": "npm run photos"
   },
   "browserslist": {
     "production": [
@@ -34,6 +39,7 @@
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
     "@vitejs/plugin-react": "^6.3.1",
+    "sharp": "^0.35.6",
     "vite": "^8.4.2"
   }
 }
