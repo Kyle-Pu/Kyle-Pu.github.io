@@ -1005,15 +1005,19 @@ let blogposts = [
                 P.S. I can't believe this is my first post of 2025 haha. I feel like it's just been such a long time since I've been so interested and surprised by a social movement.
             </div>
     },
-    // {
-    //     title: "Cycle for Survival",
-    //     date: "02/02/2025",
-    //     tags: ["Work"],
-    //     content:
-    //         <div>
-    //
-    //         </div>
-    // },
+    {
+        title: "Cycle for Survival",
+        date: "02/02/2025",
+        tags: ["Work"],
+        content:
+            <div>
+                Join <a href="https://www.cycleforsurvival.org/">Cycle for Survival</a>! A great way to support rare cancer research and come together with friends/community while getting a fancy workout in along the way.
+                <br/><br/>
+                I'm so lucky and grateful that my workplace organizes a Cycle for Survival group every year. Such a sweet way to support MSKCC and a little reminder of all the happy memories there.
+                <br/><br/>
+                P.S. It's mid-December of 2026, I meant to write this more than a year ago... where have I been. Finally took some time to update a few things around here (check out the <a href="#/Bookshelf">Bookshelf</a> and <a href="#/Photos">Photos</a>). We'll see what 2027 holds :)
+            </div>
+    },
 ]
 
 export default blogposts;
