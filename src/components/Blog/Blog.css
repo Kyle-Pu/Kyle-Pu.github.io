@@ -31,6 +31,87 @@ figure {
     display: inline;
 }
 
+/* Blog index: one card per post, full content lives on its own page */
+.PostList {
+    max-width: 888px;
+}
+
+.PostCard {
+    padding: 8px 0 26px;
+    border-bottom: 1px solid rgba(50, 110, 221, 0.25);
+    margin-bottom: 26px;
+}
+
+.PostCard .Title {
+    line-height: 1.2;
+    margin: 0 0 8px;
+}
+
+.PostLink {
+    color: inherit;
+    text-decoration: none;
+}
+
+.PostLink:hover {
+    text-decoration: underline;
+}
+
+.PostMeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 18px;
+}
+
+.PostMeta .Date,
+.PostMeta .Tag {
+    line-height: 1.4;
+}
+
+.Excerpt {
+    font-family: Optima;
+    font-size: 20px;
+    font-weight: 200;
+    line-height: 30px;
+    margin: 12px 0 4px;
+}
+
+.ReadMore,
+.BackLink {
+    display: inline-block;
+    font-family: Optima;
+    font-size: 18px;
+    font-weight: 600;
+    color: rgb(50, 110, 221);
+    text-decoration: none;
+}
+
+.ReadMore {
+    margin-top: 6px;
+}
+
+.BackLink {
+    margin-bottom: 18px;
+}
+
+.ReadMore:hover,
+.BackLink:hover {
+    text-decoration: underline;
+}
+
+.NoPosts {
+    font-family: Optima;
+    font-size: 20px;
+}
+
+.BPost {
+    max-width: 888px;
+}
+
+.BPost .Title {
+    line-height: 1.2;
+}
+
 /* These are for the contents of each blog post */
 .BPost div {
     font-size: 20px;
@@ -194,4 +275,11 @@ h1 {
 
 .Comments {
     color: rgb(50, 110, 221);
+}
+
+@media (prefers-color-scheme: dark) {
+    .ReadMore,
+    .BackLink {
+        color: rgb(134, 192, 240);
+    }
 }

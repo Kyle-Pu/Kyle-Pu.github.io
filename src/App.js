@@ -3,6 +3,7 @@ import HomePage from "./components/HomePage/HomePage"
 import Resume from "./components/Resume/Resume"
 import Projects from "./components/Projects/Projects"
 import Blog from "./components/Blog/Blog"
+import BlogPost from "./components/Blog/BlogPost"
 import Bookshelf from "./components/Bookshelf/Bookshelf"
 import Photos from "./components/Photos/Photos"
 import "./App.css"
@@ -42,6 +43,7 @@ function App() {
           <Route path="/Bookshelf" element={<Bookshelf />} />
           <Route path="/Photos" element={<Photos />} />
           <Route path="/Blog" element={<Blog />} />
+          <Route path="/Blog/:slug" element={<BlogPost />} />
           {/*<Route path="/Summer22_secretpassword" element={<Summer22 />} />*/}
         </Routes>
       </HashRouter>
