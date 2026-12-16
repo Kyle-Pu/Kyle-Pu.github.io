@@ -1015,7 +1015,16 @@ let blogposts = [
                 <br/><br/>
                 I'm so lucky and grateful that my workplace organizes a Cycle for Survival group every year. Such a sweet way to support MSKCC and a little reminder of all the happy memories there.
                 <br/><br/>
-                P.S. It's mid-December of 2026, I meant to write this more than a year ago... where have I been. Finally took some time to update a few things around here (check out the <a href="#/Bookshelf">Bookshelf</a> and <a href="#/Photos">Photos</a>). We'll see what 2027 holds :)
+                P.S. It's mid-December of 2026, I meant to write this more than a year ago... where have I been.
+            </div>
+    },
+    {
+        title: "Site Update: Bookshelf and Photos",
+        date: "12/16/2026",
+        tags: ["Site Update"],
+        content:
+            <div>
+                Finally took some time to update a few things around here (check out the <a href="#/Bookshelf">Bookshelf</a> and <a href="#/Photos">Photos</a>). Let's see what 2027 holds :)
             </div>
     },
 ]
