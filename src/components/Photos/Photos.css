@@ -58,6 +58,7 @@
     left: 0;
     margin: 0;
     z-index: 0;
+    cursor: zoom-in;
     transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
         width 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
         height 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -184,6 +185,134 @@
     color: rgba(255, 255, 255, 0.82);
 }
 
+/* ── Enlarged view ──────────────────────────────────────────────────────── */
+
+.PhotoLightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(6, 14, 26, 0.9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    animation: photoLightboxFade 0.25s ease;
+}
+
+.PhotoLightboxFigure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.PhotoLightboxFigure img {
+    display: block;
+    max-width: calc(100vw - 48px);
+    max-height: calc(100vh - 140px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    animation: photoLightboxZoom 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.PhotoLightboxCaption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.PhotoLightboxHeader {
+    font-weight: 700;
+    color: #fff;
+}
+
+.PhotoLightboxClose,
+.PhotoLightboxNav {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.PhotoLightboxClose:hover,
+.PhotoLightboxClose:focus-visible,
+.PhotoLightboxNav:hover,
+.PhotoLightboxNav:focus-visible {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.PhotoLightboxClose {
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    font-size: 28px;
+}
+
+.PhotoLightboxClose:hover {
+    transform: scale(1.06);
+}
+
+.PhotoLightboxNav {
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 32px;
+    transform: translateY(-50%);
+}
+
+.PhotoLightboxPrev {
+    left: 16px;
+}
+
+.PhotoLightboxNext {
+    right: 16px;
+}
+
+@keyframes photoLightboxFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes photoLightboxZoom {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 /* ── Dark mode ──────────────────────────────────────────────────────────── */
 
 @media (prefers-color-scheme: dark) {
@@ -227,6 +356,11 @@
         animation: none;
         display: none;
     }
+
+    .PhotoLightbox,
+    .PhotoLightboxFigure img {
+        animation: none;
+    }
 }
 
 /* ── Small screens ──────────────────────────────────────────────────────── */
@@ -242,5 +376,33 @@
 
     .PhotosControls {
         gap: 10px;
+    }
+
+    .PhotoLightbox {
+        padding: 12px;
+    }
+
+    .PhotoLightboxFigure img {
+        max-width: calc(100vw - 24px);
+        max-height: calc(100vh - 120px);
+    }
+
+    .PhotoLightboxClose {
+        top: 10px;
+        right: 10px;
+    }
+
+    .PhotoLightboxNav {
+        width: 40px;
+        height: 40px;
+        font-size: 26px;
+    }
+
+    .PhotoLightboxPrev {
+        left: 6px;
+    }
+
+    .PhotoLightboxNext {
+        right: 6px;
     }
 }

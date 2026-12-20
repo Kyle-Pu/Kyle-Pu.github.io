@@ -78,8 +78,10 @@ function layoutPhotos(ratios, width, targetHeight) {
 
 function Photos() {
   const gridRef = useRef(null);
+  const closeButtonRef = useRef(null);
   const [width, setWidth] = useState(0);
   const [loaded, setLoaded] = useState(() => photos.map(() => false));
+  const [activeIndex, setActiveIndex] = useState(null);
 
   // Aspect ratios come from the thumbnail build, so the mosaic is laid out
   // correctly on the first paint — images just fade into their reserved spots
@@ -109,12 +111,53 @@ function Photos() {
     });
   };
 
+  // Keyboard controls for the enlarged view.
+  useEffect(() => {
+    if (activeIndex === null) return;
+
+    const handleKey = (event) => {
+      if (event.key === "Escape") {
+        setActiveIndex(null);
+      } else if (event.key === "ArrowRight") {
+        setActiveIndex((prev) =>
+          prev === null ? prev : (prev + 1) % photos.length
+        );
+      } else if (event.key === "ArrowLeft") {
+        setActiveIndex((prev) =>
+          prev === null ? prev : (prev - 1 + photos.length) % photos.length
+        );
+      }
+    };
+
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [activeIndex]);
+
+  // Keep the page behind the enlarged photo from scrolling.
+  useEffect(() => {
+    if (activeIndex === null) return;
+
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [activeIndex]);
+
+  // Move focus into the enlarged view so Escape and arrows work right away.
+  useEffect(() => {
+    if (activeIndex === null) return;
+    closeButtonRef.current?.focus();
+  }, [activeIndex]);
+
   const targetHeight = width < 640 ? 170 : width < 1024 ? 230 : 280;
 
   const layout = useMemo(() => {
     if (!width) return { tiles: [], height: 0 };
     return layoutPhotos(ratios, width, targetHeight);
   }, [ratios, width, targetHeight]);
+
+  const activePhoto = activeIndex === null ? null : photos[activeIndex];
 
   return (
     <div className="PhotosPage">
@@ -150,6 +193,16 @@ function Photos() {
                 width: `${tile.width}px`,
                 height: `${tile.height}px`,
               }}
+              onClick={() => setActiveIndex(tile.index)}
+              role="button"
+              tabIndex={0}
+              aria-label={`Enlarge ${photo.alt || photo.header || "photo"}`}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setActiveIndex(tile.index);
+                }
+              }}
             >
               <div className={`PhotoFrame${isLoaded ? " Loaded" : ""}`}>
                 <img
@@ -178,6 +231,79 @@ function Photos() {
           );
         })}
       </div>
+
+      {activePhoto && (
+        <div
+          className="PhotoLightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePhoto.alt || activePhoto.header || "Photo"}
+          onClick={() => setActiveIndex(null)}
+        >
+          <button
+            className="PhotoLightboxClose"
+            ref={closeButtonRef}
+            onClick={() => setActiveIndex(null)}
+            aria-label="Close photo"
+          >
+            ×
+          </button>
+
+          {photos.length > 1 && (
+            <>
+              <button
+                className="PhotoLightboxNav PhotoLightboxPrev"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setActiveIndex(
+                    (activeIndex - 1 + photos.length) % photos.length
+                  );
+                }}
+                aria-label="Previous photo"
+              >
+                ‹
+              </button>
+              <button
+                className="PhotoLightboxNav PhotoLightboxNext"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setActiveIndex((activeIndex + 1) % photos.length);
+                }}
+                aria-label="Next photo"
+              >
+                ›
+              </button>
+            </>
+          )}
+
+          <figure
+            className="PhotoLightboxFigure"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <img
+              src={activePhoto.src}
+              srcSet={activePhoto.srcSet}
+              sizes="100vw"
+              alt={activePhoto.alt || activePhoto.header || ""}
+              draggable={false}
+            />
+            {(activePhoto.header || activePhoto.caption) && (
+              <figcaption className="PhotoLightboxCaption">
+                {activePhoto.header && (
+                  <span className="PhotoLightboxHeader">
+                    {activePhoto.header}
+                  </span>
+                )}
+                {activePhoto.caption && (
+                  <span className="PhotoLightboxText">
+                    {activePhoto.caption}
+                  </span>
+                )}
+              </figcaption>
+            )}
+          </figure>
+        </div>
+      )}
     </div>
   );
 }
