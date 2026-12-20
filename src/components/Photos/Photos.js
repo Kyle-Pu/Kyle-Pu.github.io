@@ -150,6 +150,35 @@ function Photos() {
     closeButtonRef.current?.focus();
   }, [activeIndex]);
 
+  // Swipe left/right on touch screens to move between photos.
+  const touchStartRef = useRef(null);
+  const lastSwipeRef = useRef(0);
+
+  const handleTouchStart = (event) => {
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (event) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || photos.length < 2) return;
+
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+
+    // Ignore taps and mostly-vertical gestures.
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+
+    lastSwipeRef.current = Date.now();
+    setActiveIndex((prev) => {
+      if (prev === null) return prev;
+      const step = dx < 0 ? 1 : -1;
+      return (prev + step + photos.length) % photos.length;
+    });
+  };
+
   const targetHeight = width < 640 ? 170 : width < 1024 ? 230 : 280;
 
   const layout = useMemo(() => {
@@ -238,7 +267,16 @@ function Photos() {
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.alt || activePhoto.header || "Photo"}
-          onClick={() => setActiveIndex(null)}
+          onClick={() => {
+            // A swipe on the backdrop shouldn't also close the view.
+            if (Date.now() - lastSwipeRef.current < 400) return;
+            setActiveIndex(null);
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={() => {
+            touchStartRef.current = null;
+          }}
         >
           <button
             className="PhotoLightboxClose"
